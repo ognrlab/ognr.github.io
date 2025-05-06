@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OGNR | Digital Card</title>
+  <meta name="viewport" content="width=600, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0a0a0a;
+      --color-card: #f8f6f0;
+      --color-text: #1a1a1a;
+      --color-text-light: #666;
+      --color-border: #e8e4d8;
+      --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--color-bg);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-primary);
+      color: var(--color-text);
+    }
+
+    .card {
+      width: 600px;
+      height: 400px;
+      background: var(--color-card);
+      border-radius: 24px;
+      box-shadow: 
+        0 20px 40px rgba(0,0,0,0.1),
+        0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      padding: 48px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: row;
+      gap: 80px;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+      flex: 1;
+    }
+
+    .left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding-top: 8px;
+    }
+
+    .ognr-title {
+      font-size: 3.6em;
+      font-weight: 800;
+      margin-bottom: 0.1em;
+      letter-spacing: 0.06em;
+      line-height: 0.95;
+      color: var(--color-text);
+      position: relative;
+      text-transform: uppercase;
+    }
+
+    .ognr-desc {
+      font-size: 0.95em;
+      font-weight: 300;
+      color: var(--color-text-light);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5em;
+      line-height: 1.5;
+      max-width: 320px;
+      white-space: nowrap;
+    }
+
+    .right {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      font-size: 0.95em;
+      font-weight: 400;
+      color: var(--color-text);
+      padding-top: 8px;
+    }
+
+    .right-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      line-height: 2.2;
+    }
+
+    .right-list li {
+      margin-bottom: 0.1em;
+      word-break: keep-all;
+      letter-spacing: 0.02em;
+      position: relative;
+      padding-left: 1.4em;
+      font-weight: 300;
+      white-space: nowrap;
+    }
+
+    .right-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--color-text-light);
+      font-size: 0.9em;
+      opacity: 0.6;
+    }
+
+    .bottom-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: auto;
+      padding-top: 32px;
+    }
+
+    .button {
+      padding: 12px 24px;
+      background: var(--color-text);
+      color: var(--color-card);
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9em;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .card {
+        width: 95vw;
+        padding: 36px 8vw;
+      }
+      .main-content {
+        flex-direction: column;
+        gap: 44px;
+      }
+      .left, .right {
+        width: 100%;
+        align-items: flex-start;
+      }
+      .ognr-title {
+        font-size: 2.8em;
+      }
+      .right {
+        font-size: 0.9em;
+      }
+      .bottom-buttons {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .button {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="main-content">
+      <div class="left">
+        <div class="ognr-title">OGNR</div>
+        <div class="ognr-desc">Omni Generative Neural Reactor</div>
+      </div>
+      <div class="right">
+        <ul class="right-list">
+          <li>Zake Shim</li>
+          <li>CEO / Creative Director</li>
+          <li>+82 10-5965-2848</li>
+          <li>ognr.lab@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom-buttons">
+      <a href="https://linktr.ee/zakeshim" target="_blank" class="button">Website</a>
+      <a href="https://linkedin.com/in/zakeshim" target="_blank" class="button">LinkedIn</a>
+    </div>
+  </div>
+</body>
+</html>
